@@ -33,7 +33,7 @@ export function SpectrumAnalyzer({ spectrum, isPaused, setIsPaused, rfConfig }) 
       ctx.stroke();
 
       ctx.fillStyle = '#64748b';
-      ctx.font = '10px JetBrains Mono';
+      ctx.font = '11px Inter, system-ui, sans-serif';
       ctx.fillText(`${db} dBm`, 8, y - 4);
     }
 
@@ -103,7 +103,7 @@ export function SpectrumAnalyzer({ spectrum, isPaused, setIsPaused, rfConfig }) 
 
       // Label
       ctx.fillStyle = '#f87171';
-      ctx.font = 'bold 11px JetBrains Mono';
+      ctx.font = '600 11px Inter, system-ui, sans-serif';
       ctx.fillText(`PEAK: ${maxBin.powerDbm} dBm @ ${maxBin.freqMHz} MHz`, px + 8, py - 6);
     }
 
@@ -122,7 +122,7 @@ export function SpectrumAnalyzer({ spectrum, isPaused, setIsPaused, rfConfig }) 
       ctx.setLineDash([]);
 
       ctx.fillStyle = '#ef4444';
-      ctx.font = 'bold 10px JetBrains Mono';
+      ctx.font = '600 11px Inter, system-ui, sans-serif';
       ctx.fillText('⚡ INTERFERENCE DETECTED', interfX - 60, 25);
     }
 
@@ -138,18 +138,19 @@ export function SpectrumAnalyzer({ spectrum, isPaused, setIsPaused, rfConfig }) 
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
         <div className="flex items-center space-x-2">
           <Activity className="w-5 h-5 text-emerald-400" />
-          <h2 className="text-sm font-bold tracking-wide uppercase font-mono text-slate-100">
+
+          <h2 className="text-sm font-bold tracking-wide uppercase text-slate-100">
             Real-Time RF Spectrum Analyzer (10 MS/s)
           </h2>
           {spectrum?.interferenceDetected && (
-            <span className="flex items-center gap-1 text-[11px] px-2 py-0.5 rounded bg-rose-500/20 text-rose-400 border border-rose-500/30 font-mono animate-pulse">
+            <span className="flex items-center gap-1 text-xs px-2 py-0.5 rounded bg-rose-500/20 text-rose-400 border border-rose-500/30 font-medium ">
               <AlertTriangle className="w-3 h-3" /> INTERFERENCE ACTIVE
             </span>
           )}
         </div>
 
         {/* Action Controls */}
-        <div className="flex items-center space-x-2 font-mono text-xs">
+        <div className="flex items-center space-x-2 text-xs">
           <button
             onClick={() => setIsPaused(!isPaused)}
             className={`flex items-center gap-1 px-3 py-1.5 rounded-md border font-medium transition-all ${
@@ -182,14 +183,14 @@ export function SpectrumAnalyzer({ spectrum, isPaused, setIsPaused, rfConfig }) 
         />
 
         {/* Dynamic Spectrum Legend Overlay */}
-        <div className="absolute top-3 right-3 bg-slate-900/90 border border-slate-800 p-2.5 rounded-md font-mono text-[11px] space-y-1 text-slate-300 backdrop-blur-sm shadow-md">
+        <div className="absolute top-3 right-3 bg-slate-900/90 border border-slate-800 p-2.5 rounded-md text-xs space-y-1 text-slate-300 backdrop-blur-sm shadow-md">
           <div className="flex justify-between gap-4">
             <span className="text-slate-400">Center Freq:</span>
-            <span className="text-emerald-400 font-bold">{centerFreq} MHz</span>
+            <span className="text-emerald-400 font-semibold">{centerFreq} MHz</span>
           </div>
           <div className="flex justify-between gap-4">
             <span className="text-slate-400">Span:</span>
-            <span className="text-cyan-400 font-bold">10.0 MHz</span>
+            <span className="text-cyan-400 font-semibold">10.0 MHz</span>
           </div>
           <div className="flex justify-between gap-4">
             <span className="text-slate-400">Noise Floor:</span>
@@ -203,9 +204,9 @@ export function SpectrumAnalyzer({ spectrum, isPaused, setIsPaused, rfConfig }) 
       </div>
 
       {/* X-Axis Frequency Labels */}
-      <div className="flex justify-between items-center text-xs font-mono text-slate-400 mt-2 px-1">
+      <div className="flex justify-between items-center text-xs text-slate-400 mt-2 px-1 font-medium">
         <span>{startFreq} MHz</span>
-        <span className="text-emerald-400 font-semibold">{centerFreq} MHz (FC)</span>
+        <span className="text-cyan-400 font-semibold">{centerFreq} MHz (FC)</span>
         <span>{endFreq} MHz</span>
       </div>
     </div>

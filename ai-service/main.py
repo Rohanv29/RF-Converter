@@ -1,7 +1,3 @@
-"""
-Python AI/DSP Microservice Standalone Entry Point
-Exposes REST endpoint via FastAPI (or fallback simple HTTP handler) for advanced signal analysis.
-"""
 from models.classifier import ModulationClassifier
 from analysis.optimizer import optimize_rf_parameters
 from dsp.signal_processing import compute_fft_psd, estimate_iq_imbalance

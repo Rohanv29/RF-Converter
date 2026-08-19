@@ -1,6 +1,3 @@
-"""
-Signal Modulation Classifier Model (SciPy / NumPy Feature Extractor & Classification)
-"""
 import numpy as np
 
 class ModulationClassifier:

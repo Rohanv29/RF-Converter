@@ -66,7 +66,7 @@ export function RfParameters({ rfConfig, spectrum }) {
     <div className="rf-card p-4">
       <div className="flex items-center space-x-2 mb-3">
         <Sliders className="w-4 h-4 text-emerald-400" />
-        <h2 className="text-sm font-bold tracking-wide uppercase font-mono text-slate-100">
+        <h2 className="text-sm font-bold tracking-wide uppercase text-slate-100">
           Live RF Parameters & Telemetry
         </h2>
       </div>
@@ -77,13 +77,13 @@ export function RfParameters({ rfConfig, spectrum }) {
           return (
             <div key={idx} className="bg-slate-900/80 border border-slate-800 p-3 rounded-lg flex flex-col justify-between">
               <div className="flex items-center justify-between text-slate-400 mb-1">
-                <span className="text-[10px] uppercase font-mono tracking-wider font-semibold">{item.label}</span>
+                <span className="text-[11px] uppercase tracking-wider font-semibold">{item.label}</span>
                 <IconComp className="w-3.5 h-3.5" />
               </div>
-              <div className={`text-base font-bold font-mono my-1 ${item.highlightColor}`}>
+              <div className={`text-base font-bold my-1 ${item.highlightColor}`}>
                 {item.value}
               </div>
-              <div className="text-[10px] font-mono text-slate-500 truncate">
+              <div className="text-[11px] text-slate-500 truncate font-medium">
                 {item.sub}
               </div>
             </div>

@@ -1,8 +1,3 @@
-"""
-Adaptive Parameter Optimization Engine
-Recommends gain adjustments, LPF/Notch filter cutoffs, and frequency correction offsets.
-"""
-
 def optimize_rf_parameters(current_gain: float, rssi: float, interference_active: bool):
     target_rssi = -42.0
     rssi_delta = target_rssi - rssi

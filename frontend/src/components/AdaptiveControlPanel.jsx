@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Sliders, ToggleLeft, ToggleRight, Play, Settings2, RefreshCw } from 'lucide-react';
+import { Settings2, RefreshCw } from 'lucide-react';
 import { api } from '../services/api';
 
 export function AdaptiveControlPanel({ rfConfig, onStartCalibration, isCalibrating }) {
@@ -42,12 +42,12 @@ export function AdaptiveControlPanel({ rfConfig, onStartCalibration, isCalibrati
         {/* Header */}
         <div className="flex items-center space-x-2 mb-4">
           <Settings2 className="w-5 h-5 text-emerald-400" />
-          <h2 className="text-sm font-bold tracking-wide uppercase font-mono text-slate-100">
+          <h2 className="text-sm font-bold tracking-wide uppercase text-slate-100">
             Adaptive Hardware Controls
           </h2>
         </div>
 
-        <div className="space-y-4 font-mono text-xs">
+        <div className="space-y-4 text-xs font-normal">
           
           {/* Gain Slider */}
           <div>
@@ -64,7 +64,7 @@ export function AdaptiveControlPanel({ rfConfig, onStartCalibration, isCalibrati
               onChange={handleGainChange}
               className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-emerald-500"
             />
-            <div className="flex justify-between text-[10px] text-slate-500 mt-1">
+            <div className="flex justify-between text-[11px] text-slate-400 mt-1 font-medium">
               <span>0 dB</span>
               <span>20 dB</span>
               <span>40 dB</span>
@@ -81,7 +81,7 @@ export function AdaptiveControlPanel({ rfConfig, onStartCalibration, isCalibrati
                 max="6000"
                 value={freq}
                 onChange={(e) => setFreq(e.target.value)}
-                className="flex-1 bg-slate-900 border border-slate-800 rounded px-3 py-1.5 text-emerald-400 font-bold text-xs focus:outline-none focus:border-emerald-500"
+                className="flex-1 bg-slate-900 border border-slate-800 rounded px-3 py-1.5 text-emerald-400 font-semibold text-xs focus:outline-none focus:border-emerald-500"
               />
               <button
                 type="submit"
@@ -98,7 +98,7 @@ export function AdaptiveControlPanel({ rfConfig, onStartCalibration, isCalibrati
             <select
               value={filterBw}
               onChange={handleFilterChange}
-              className="w-full bg-slate-900 border border-slate-800 rounded px-3 py-1.5 text-cyan-400 font-bold text-xs focus:outline-none focus:border-cyan-500 cursor-pointer"
+              className="w-full bg-slate-900 border border-slate-800 rounded px-3 py-1.5 text-cyan-400 font-semibold text-xs focus:outline-none focus:border-cyan-500 cursor-pointer"
             >
               <option value={0.5}>500 kHz Narrow</option>
               <option value={1.0}>1 MHz Standard</option>
@@ -115,12 +115,12 @@ export function AdaptiveControlPanel({ rfConfig, onStartCalibration, isCalibrati
               onClick={() => handleToggle('agc')}
               className={`p-2 rounded border flex items-center justify-between transition-all ${
                 toggles.agc
-                  ? 'bg-emerald-950/40 border-emerald-500/40 text-emerald-300'
+                  ? 'bg-emerald-950/40 border-emerald-500/40 text-white-300'
                   : 'bg-slate-900 border-slate-800 text-slate-400'
               }`}
             >
-              <span>AGC Loop</span>
-              <span className="font-bold text-[10px]">{toggles.agc ? 'ON' : 'OFF'}</span>
+              <span className="font-medium">AGC Loop</span>
+              <span className="font-bold text-[11px]">{toggles.agc ? 'ON' : 'OFF'}</span>
             </button>
 
             <button
@@ -128,12 +128,12 @@ export function AdaptiveControlPanel({ rfConfig, onStartCalibration, isCalibrati
               onClick={() => handleToggle('adaptiveFiltering')}
               className={`p-2 rounded border flex items-center justify-between transition-all ${
                 toggles.adaptiveFiltering
-                  ? 'bg-emerald-950/40 border-emerald-500/40 text-emerald-300'
+                  ? 'bg-emerald-950/40 border-emerald-500/40 text-white-300'
                   : 'bg-slate-900 border-slate-800 text-slate-400'
               }`}
             >
-              <span>Adaptive Filter</span>
-              <span className="font-bold text-[10px]">{toggles.adaptiveFiltering ? 'ON' : 'OFF'}</span>
+              <span className="font-medium">Adaptive Filter</span>
+              <span className="font-bold text-[11px]">{toggles.adaptiveFiltering ? 'ON' : 'OFF'}</span>
             </button>
 
             <button
@@ -141,12 +141,12 @@ export function AdaptiveControlPanel({ rfConfig, onStartCalibration, isCalibrati
               onClick={() => handleToggle('iqCorrection')}
               className={`p-2 rounded border flex items-center justify-between transition-all ${
                 toggles.iqCorrection
-                  ? 'bg-emerald-950/40 border-emerald-500/40 text-emerald-300'
+                  ? 'bg-emerald-950/40 border-emerald-500/40 text-white-300'
                   : 'bg-slate-900 border-slate-800 text-slate-400'
               }`}
             >
-              <span>I/Q Correction</span>
-              <span className="font-bold text-[10px]">{toggles.iqCorrection ? 'ON' : 'OFF'}</span>
+              <span className="font-medium">I/Q Correction</span>
+              <span className="font-bold text-[11px]">{toggles.iqCorrection ? 'ON' : 'OFF'}</span>
             </button>
 
             <button
@@ -154,12 +154,12 @@ export function AdaptiveControlPanel({ rfConfig, onStartCalibration, isCalibrati
               onClick={() => handleToggle('freqCorrection')}
               className={`p-2 rounded border flex items-center justify-between transition-all ${
                 toggles.freqCorrection
-                  ? 'bg-emerald-950/40 border-emerald-500/40 text-emerald-300'
+                  ? 'bg-emerald-950/40 border-emerald-500/40 text-white-300'
                   : 'bg-slate-900 border-slate-800 text-slate-400'
               }`}
             >
-              <span>Freq Offset Sync</span>
-              <span className="font-bold text-[10px]">{toggles.freqCorrection ? 'ON' : 'OFF'}</span>
+              <span className="font-medium">Freq Offset Sync</span>
+              <span className="font-bold text-[11px]">{toggles.freqCorrection ? 'ON' : 'OFF'}</span>
             </button>
 
           </div>
@@ -172,7 +172,7 @@ export function AdaptiveControlPanel({ rfConfig, onStartCalibration, isCalibrati
         <button
           onClick={onStartCalibration}
           disabled={isCalibrating}
-          className="w-full py-2.5 px-4 bg-emerald-500 hover:bg-emerald-400 disabled:bg-slate-800 disabled:text-slate-500 text-slate-950 font-bold rounded-lg font-mono text-xs flex items-center justify-center space-x-2 transition-all shadow-md shadow-emerald-500/20"
+          className="w-full py-2.5 px-4 bg-cyan-400 hover:bg-emerald-400 disabled:bg-slate-800 disabled:text-slate-500 text-slate-950 font-bold rounded-lg text-xs flex items-center justify-center space-x-2 transition-all shadow-md shadow-emerald-500/20"
         >
           <RefreshCw className={`w-4 h-4 ${isCalibrating ? 'animate-spin' : ''}`} />
           <span>{isCalibrating ? 'CALIBRATING SYSTEM...' : 'START AUTO CALIBRATION'}</span>

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Activity, Radio, Cpu, Wifi, Server, ShieldCheck } from 'lucide-react';
+import { Radio } from 'lucide-react';
 
 export function Navbar({ hardwareMode, onToggleMode }) {
   return (
@@ -13,12 +13,9 @@ export function Navbar({ hardwareMode, onToggleMode }) {
           </div>
           <div>
             <h1 className="text-xl font-bold tracking-tight text-white flex items-center gap-2">
-              AI-Assisted Adaptive RF Control Center
-              <span className="text-xs px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 font-mono">
-                v1.0.0
-              </span>
+              AI-Assisted Adaptive RF Converter
             </h1>
-            <p className="text-xs text-slate-400 font-mono flex items-center gap-2">
+            <p className="text-xs text-slate-400 font-medium flex items-center gap-2 mt-0.5">
               <span>SDR</span> • <span>DSP</span> • <span>AI</span> • <span>Real-Time Monitoring</span>
             </p>
           </div>
@@ -27,12 +24,12 @@ export function Navbar({ hardwareMode, onToggleMode }) {
         {/* Right Action Bar */}
         <div className="flex items-center space-x-4">
           {/* Mode Switcher */}
-          <div className="flex items-center bg-slate-950 p-1 rounded-lg border border-slate-800 font-mono text-xs">
+          <div className="flex items-center bg-slate-950 p-1 rounded-lg border border-slate-800 text-xs font-medium">
             <button
               onClick={() => onToggleMode('SIMULATION')}
-              className={`px-3 py-1.5 rounded-md font-medium transition-all ${
+              className={`px-3 py-1.5 rounded-md transition-all ${
                 !hardwareMode
-                  ? 'bg-emerald-500 text-slate-950 font-bold shadow-sm shadow-emerald-500/30'
+                  ? 'bg-emerald-500 text-slate-950 font-semibold shadow-sm shadow-emerald-500/30'
                   : 'text-slate-400 hover:text-white'
               }`}
             >
@@ -40,9 +37,9 @@ export function Navbar({ hardwareMode, onToggleMode }) {
             </button>
             <button
               onClick={() => onToggleMode('HARDWARE')}
-              className={`px-3 py-1.5 rounded-md font-medium transition-all ${
+              className={`px-3 py-1.5 rounded-md transition-all ${
                 hardwareMode
-                  ? 'bg-cyan-500 text-slate-950 font-bold shadow-sm shadow-cyan-500/30'
+                  ? 'bg-cyan-500 text-slate-950 font-semibold shadow-sm shadow-cyan-500/30'
                   : 'text-slate-400 hover:text-white'
               }`}
             >
@@ -51,7 +48,7 @@ export function Navbar({ hardwareMode, onToggleMode }) {
           </div>
 
           {/* Status Badge */}
-          <div className="hidden sm:flex items-center space-x-2 px-3 py-1.5 rounded-lg bg-emerald-950/60 border border-emerald-500/30 text-emerald-400 font-mono text-xs">
+          <div className="hidden sm:flex items-center space-x-2 px-3 py-1.5 rounded-lg bg-emerald-950/60 border border-emerald-500/30 text-emerald-400 text-xs font-semibold">
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>

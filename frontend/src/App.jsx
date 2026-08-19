@@ -113,7 +113,7 @@ export default function App() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-slate-800 bg-slate-950 py-3 px-6 text-center text-xs font-mono text-slate-500">
+      <footer className="border-t border-slate-800 bg-slate-950 py-3 px-6 text-center text-xs text-slate-400 font-medium">
         AI-Assisted Adaptive RF Up/Down Converter Platform • GNU Radio & LimeSDR Integration Blueprint • Node.js + Socket.IO + React
       </footer>
     </div>
