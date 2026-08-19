@@ -16,7 +16,12 @@ const io = new Server(server, {
   }
 });
 
-app.use(cors());
+app.use(cors({
+  origin: [
+    "http://localhost:5173",
+    "https://rf-converter.vercel.app"
+  ]
+}));
 app.use(express.json());
 
 // Initialize default simulation provider

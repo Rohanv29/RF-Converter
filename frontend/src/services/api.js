@@ -1,8 +1,7 @@
-const BASE_URL = 'http://localhost:5000/api';
-
+const API_URL = import.meta.env.VITE_API_URL;
 async function fetchJson(url, options = {}) {
   try {
-    const response = await fetch(`${BASE_URL}${url}`, {
+    const response = await fetch(`${API_URL}${url}`, {
       headers: {
         'Content-Type': 'application/json',
         ...options.headers
