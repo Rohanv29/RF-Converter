@@ -1,10 +1,20 @@
 import { io } from 'socket.io-client';
+import { getBackendUrl } from './config';
 
-const SOCKET_URL = 'http://localhost:5000';
+const backendUrl = getBackendUrl();
 
-export const socket = io(SOCKET_URL, {
+export const socket = io(backendUrl, {
   autoConnect: true,
   reconnection: true,
-  reconnectionAttempts: 10,
-  reconnectionDelay: 1000
+  reconnectionAttempts: Infinity,
+  reconnectionDelay: 1000,
+  reconnectionDelayMax: 5000,
+  transports: ['websocket', 'polling']
 });
+
+export function reconnectSocket(newUrl) {
+  const targetUrl = newUrl ? newUrl.trim().replace(/\/+$/, '').replace(/\/api$/, '') : getBackendUrl();
+  socket.disconnect();
+  socket.io.uri = targetUrl;
+  socket.connect();
+}

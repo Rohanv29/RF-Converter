@@ -1,9 +1,11 @@
-import { useState, useEffect } from 'react';
-import { socket } from '../services/socket';
+import { useState, useEffect, useCallback, useRef } from 'react';
+import { socket, reconnectSocket } from '../services/socket';
 import { api } from '../services/api';
+import { getBackendUrl, setBackendUrl as saveBackendUrl } from '../services/config';
 
 export function useRfData() {
   const [connected, setConnected] = useState(socket.connected);
+  const [backendUrl, setBackendUrlState] = useState(getBackendUrl());
   const [spectrum, setSpectrum] = useState(null);
   const [rfConfig, setRfConfig] = useState({
     centerFreqMHz: 1200,
@@ -43,7 +45,7 @@ export function useRfData() {
     aiEngine: { status: 'ACTIVE', detail: 'Neural Net Signal Classifier (Demo Mode)' },
     backend: { status: 'ONLINE', detail: 'Express + Socket.IO' },
     calibration: { status: 'OPTIMAL', detail: 'Zero-bias matrix' },
-    connection: { status: 'STABLE', detail: 'WebSocket Stream Active' }
+    connection: { status: 'CONNECTING', detail: 'Initializing backend sync...' }
   });
   const [calibrationStatus, setCalibrationStatus] = useState({
     status: 'IDLE',
@@ -60,16 +62,90 @@ export function useRfData() {
   const [logs, setLogs] = useState([]);
   const [isPaused, setIsPaused] = useState(false);
 
+  const isPausedRef = useRef(isPaused);
   useEffect(() => {
-    // Initial REST sync
-    api.getLogs(30).then((res) => { if (res.success) setLogs(res.data); }).catch(() => {});
-    api.getCalibrationStatus().then((res) => { if (res.success) setCalibrationStatus(res.data); }).catch(() => {});
+    isPausedRef.current = isPaused;
+  }, [isPaused]);
 
-    function onConnect() { setConnected(true); }
-    function onDisconnect() { setConnected(false); }
+  // Function to fetch all data via REST API
+  const refreshAllData = useCallback(async () => {
+    try {
+      const [specRes, configRes, sensorsRes, aiRes, sysRes, calRes, logsRes] = await Promise.allSettled([
+        api.getSpectrum(),
+        api.getConfig(),
+        api.getSensors(),
+        api.getAiStatus(),
+        api.getSystemStatus(),
+        api.getCalibrationStatus(),
+        api.getLogs(30)
+      ]);
+
+      if (specRes.status === 'fulfilled' && specRes.value?.success && specRes.value?.data) {
+        if (!isPausedRef.current) setSpectrum(specRes.value.data);
+      }
+      if (configRes.status === 'fulfilled' && configRes.value?.success && configRes.value?.data) {
+        setRfConfig((prev) => ({ ...prev, ...configRes.value.data }));
+      }
+      if (sensorsRes.status === 'fulfilled' && sensorsRes.value?.success && sensorsRes.value?.data) {
+        setSensors(sensorsRes.value.data);
+      }
+      if (aiRes.status === 'fulfilled' && aiRes.value?.success && aiRes.value?.data) {
+        setAiAnalysis(aiRes.value.data);
+      }
+      if (sysRes.status === 'fulfilled' && sysRes.value?.success && sysRes.value?.data) {
+        setSystemStatus((prev) => ({ ...prev, ...sysRes.value.data }));
+      }
+      if (calRes.status === 'fulfilled' && calRes.value?.success && calRes.value?.data) {
+        setCalibrationStatus(calRes.value.data);
+      }
+      if (logsRes.status === 'fulfilled' && logsRes.value?.success && logsRes.value?.data) {
+        setLogs(logsRes.value.data);
+      }
+
+      // Update connection status details
+      setSystemStatus((prev) => ({
+        ...prev,
+        connection: socket.connected
+          ? { status: 'STABLE', detail: 'WebSocket stream active' }
+          : { status: 'POLLING', detail: 'REST Fallback Active (Connecting Socket...)' }
+      }));
+    } catch (err) {
+      console.warn('REST refresh warning:', err.message);
+    }
+  }, []);
+
+  // Update backend URL dynamically
+  const updateBackendUrl = useCallback((newUrl) => {
+    saveBackendUrl(newUrl);
+    const updated = getBackendUrl();
+    setBackendUrlState(updated);
+    reconnectSocket(updated);
+    refreshAllData();
+  }, [refreshAllData]);
+
+  useEffect(() => {
+    // Initial fetch on mount
+    refreshAllData();
+
+    function onConnect() {
+      setConnected(true);
+      setSystemStatus((prev) => ({
+        ...prev,
+        connection: { status: 'STABLE', detail: 'WebSocket stream active' },
+        backend: { status: 'ONLINE', detail: 'Express + Socket.IO' }
+      }));
+    }
+
+    function onDisconnect() {
+      setConnected(false);
+      setSystemStatus((prev) => ({
+        ...prev,
+        connection: { status: 'POLLING', detail: 'REST Fallback Active (Reconnecting...)' }
+      }));
+    }
 
     function onSpectrumUpdate(data) {
-      if (!isPaused) setSpectrum(data);
+      if (!isPausedRef.current) setSpectrum(data);
     }
     function onRfMetrics(data) { setRfConfig((prev) => ({ ...prev, ...data })); }
     function onAiUpdate(data) { setAiAnalysis(data); }
@@ -90,7 +166,15 @@ export function useRfData() {
     socket.on('calibration:update', onCalibrationUpdate);
     socket.on('log:new', onLogNew);
 
+    // Fallback polling interval every 2.5 seconds if socket is disconnected
+    const interval = setInterval(() => {
+      if (!socket.connected) {
+        refreshAllData();
+      }
+    }, 2500);
+
     return () => {
+      clearInterval(interval);
       socket.off('connect', onConnect);
       socket.off('disconnect', onDisconnect);
       socket.off('spectrum:update', onSpectrumUpdate);
@@ -101,10 +185,13 @@ export function useRfData() {
       socket.off('calibration:update', onCalibrationUpdate);
       socket.off('log:new', onLogNew);
     };
-  }, [isPaused]);
+  }, [refreshAllData]);
 
   return {
     connected,
+    backendUrl,
+    updateBackendUrl,
+    refreshAllData,
     spectrum,
     rfConfig,
     aiAnalysis,

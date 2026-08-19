@@ -17,6 +17,8 @@ export default function App() {
   const [hardwareMode, setHardwareMode] = useState(false);
   const {
     connected,
+    backendUrl,
+    updateBackendUrl,
     spectrum,
     rfConfig,
     aiAnalysis,
@@ -47,7 +49,13 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[#090d16] text-slate-100 flex flex-col font-sans">
       {/* Top Navbar Header */}
-      <Navbar hardwareMode={hardwareMode} onToggleMode={handleToggleMode} />
+      <Navbar
+        hardwareMode={hardwareMode}
+        onToggleMode={handleToggleMode}
+        connected={connected}
+        backendUrl={backendUrl}
+        onUpdateBackendUrl={updateBackendUrl}
+      />
 
       {/* Demo Mode Sub-banner */}
       <DemoModeBanner />

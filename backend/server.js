@@ -9,19 +9,21 @@ const initSocketHandler = require('./websocket/socketHandler');
 
 const app = express();
 const server = http.createServer(app);
+
+// Configure CORS for Express and Socket.IO to support Vercel, Localhost, and custom domains
 const io = new Server(server, {
   cors: {
     origin: '*',
-    methods: ['GET', 'POST']
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS']
   }
 });
 
 app.use(cors({
-  origin: [
-    "http://localhost:5173",
-    "https://rf-converter.vercel.app"
-  ]
+  origin: (origin, callback) => callback(null, true),
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS']
 }));
+
 app.use(express.json());
 
 // Initialize default simulation provider

@@ -1,16 +1,22 @@
-const API_URL = import.meta.env.VITE_API_URL;
+import { getApiBaseUrl } from './config';
+
 async function fetchJson(url, options = {}) {
   try {
-    const response = await fetch(`${API_URL}${url}`, {
+    const baseUrl = getApiBaseUrl();
+    const cleanPath = url.startsWith('/') ? url : `/${url}`;
+    const fullUrl = `${baseUrl}${cleanPath}`;
+
+    const response = await fetch(fullUrl, {
       headers: {
         'Content-Type': 'application/json',
         ...options.headers
       },
       ...options
     });
+
     const data = await response.json();
     if (!response.ok) {
-      throw new Error(data.error || 'API Request failed');
+      throw new Error(data.error || `API Request failed (${response.status})`);
     }
     return data;
   } catch (err) {

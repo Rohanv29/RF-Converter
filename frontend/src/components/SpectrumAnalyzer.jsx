@@ -6,7 +6,7 @@ export function SpectrumAnalyzer({ spectrum, isPaused, setIsPaused, rfConfig }) 
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas || !spectrum || !spectrum.bins) return;
+    if (!canvas) return;
 
     const ctx = canvas.getContext('2d');
     const width = canvas.width;
@@ -47,8 +47,16 @@ export function SpectrumAnalyzer({ spectrum, isPaused, setIsPaused, rfConfig }) 
       ctx.stroke();
     }
 
+    if (!spectrum || !spectrum.bins || spectrum.bins.length === 0) {
+      ctx.fillStyle = '#10b981';
+      ctx.font = '500 13px Inter, system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('Synchronizing Spectrum Telemetry Stream...', width / 2, height / 2);
+      ctx.textAlign = 'left';
+      return;
+    }
+
     const bins = spectrum.bins;
-    if (bins.length === 0) return;
 
     // Draw Fill Area under PSD Curve
     ctx.beginPath();
